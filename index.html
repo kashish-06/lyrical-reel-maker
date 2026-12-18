@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyrical Reel Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Left Controls Panel -->
+    <aside class="controls">
+      <div class="brand">
+        <h1>Lyrical Reel Maker</h1>
+        <p>Templates, fonts, motion, audio trim &amp; 9:16 MP4 export</p>
+      </div>
+
+      <div class="control-group">
+        <label>Choose a Template</label>
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+
+      <div class="control-group toggle-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="particleToggle" checked />
+          <span>Keep Template Particle Animation</span>
+        </label>
+      </div>
+
+      <!-- Dedicated Font Style & Colour Section -->
+      <section class="font-section">
+        <div class="section-header">
+          <label>Font Style</label>
+          <span class="active-font-badge" id="activeFontLabel">Playfair</span>
+        </div>
+
+        <div class="font-style-grid" id="fontStyleGrid"></div>
+
+        <div class="size-control">
+          <label for="fontSizeRange">
+            Font Size: <span id="fontSizeValue">25</span>px
+          </label>
+          <input type="range" id="fontSizeRange" min="16" max="42" value="25" />
+        </div>
+
+<div class="color-control">
+          <div class="section-header">
+            <label for="fontColorPicker">Font Colour Palette</label>
+            <span id="fontColorHex" class="color-hex-label">#3D1E2E</span>
+          </div>
+
+          <!-- 24-Colour Grid Palette -->
+          <div class="color-swatch-grid" id="fontColorSwatches"></div>
+
+          <!-- All Colours Spectrum Slider -->
+          <div class="hue-slider-wrap">
+            <label for="hueSpectrumRange">All Colours Spectrum</label>
+            <input type="range" id="hueSpectrumRange" min="0" max="360" value="330" class="hue-slider" />
+          </div>
+
+          <!-- Exact Custom Picker -->
+          <div class="custom-color-row">
+            <input type="color" id="fontColorPicker" value="#3d1e2e" />
+            <span class="custom-color-hint">Or open full colour wheel / hex picker</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Text Position Section -->
+      <section class="position-section">
+        <div class="section-header">
+          <label>Text Position on Reel</label>
+          <span id="textPositionLabel" class="active-font-badge">Center</span>
+        </div>
+        <div class="position-grid" id="positionGrid">
+          <button type="button" class="pos-btn" data-pos="top-left" title="Top Left">↖</button>
+          <button type="button" class="pos-btn" data-pos="top-center" title="Top">↑</button>
+          <button type="button" class="pos-btn" data-pos="top-right" title="Top Right">↗</button>
+          <button type="button" class="pos-btn" data-pos="center-left" title="Left">←</button>
+          <button type="button" class="pos-btn active" data-pos="center" title="Center">•</button>
+          <button type="button" class="pos-btn" data-pos="center-right" title="Right">→</button>
+          <button type="button" class="pos-btn" data-pos="bottom-left" title="Bottom Left">↙</button>
+          <button type="button" class="pos-btn" data-pos="bottom-center" title="Bottom">↓</button>
+          <button type="button" class="pos-btn" data-pos="bottom-right" title="Bottom Right">↘</button>
+        </div>
+      </section>
+
+      <div class="control-group">
+        <label for="textModeSelect">Text Display Mode</label>
+        <select id="textModeSelect">
+          <option value="exact">Exact Typed (Keep Spaces &amp; Letters)</option>
+          <option value="static">Static Clean (Trimmed Lines)</option>
+          <option value="blur">Cinematic Blur Reveal</option>
+          <option value="word">Word-by-Word Glow</option>
+          <option value="typewriter">Soft Typewriter</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="quoteInput">Your Quote / Lyrics</label>
+        <textarea id="quoteInput" rows="4" placeholder="Type your text here..."></textarea>
+      </div>
+
+      <div class="control-group">
+        <label for="authorInput">Tag / Artist (Optional)</label>
+        <input type="text" id="authorInput" placeholder="e.g. — Unknown" />
+      </div>
+
+      <div class="control-group">
+        <div class="label-row">
+          <label for="bgUpload">Background Image / Video</label>
+          <button type="button" id="clearBgBtn" class="mini-btn hidden">Remove BG</button>
+        </div>
+        <input type="file" id="bgUpload" accept="image/*,video/*" />
+      </div>
+
+      <!-- Music / Audio Section -->
+      <section class="audio-section">
+        <div class="section-header">
+          <label>Built-in Genre Tracks</label>
+          <span id="audioSourceBadge" class="trim-meta">Built-in</span>
+        </div>
+
+        <div class="genre-grid" id="genreGrid"></div>
+
+        <div class="label-row">
+          <label for="audioUpload">Or Upload Your Own Audio</label>
+          <button type="button" id="clearAudioBtn" class="mini-btn hidden">Reset Built-in</button>
+        </div>
+        <input type="file" id="audioUpload" accept="audio/*" />
+
+        <div id="audioPlayerBox" class="audio-player-box">
+          <button type="button" id="audioToggleBtn" class="audio-play-btn">Play Audio</button>
+          <span id="audioFileName" class="audio-file-name">Warm Instrumental</span>
+        </div>
+
+        <!-- Reel-Style Waveform Trim Box -->
+        <div id="audioTrimBox" class="audio-trim-box">
+          <div class="trim-header">
+            <span>Drag Box or Edges to Trim</span>
+            <span id="audioDurationLabel" class="trim-meta">Total: 60.0s</span>
+          </div>
+
+          <div class="waveform-scrubber" id="waveformScrubber">
+            <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+            <div class="waveform-dim-left" id="dimLeft"></div>
+            <div class="waveform-dim-right" id="dimRight"></div>
+            <div class="waveform-selection" id="selectionBox">
+              <div class="trim-handle handle-left" id="handleLeft" title="Drag left edge"></div>
+              <div class="trim-handle handle-right" id="handleRight" title="Drag right edge"></div>
+            </div>
+          </div>
+
+          <div class="trim-inputs">
+            <div class="trim-field">
+              <label for="audioStartInput">Start (s)</label>
+              <input type="number" id="audioStartInput" min="0" step="0.5" value="0" />
+            </div>
+            <div class="trim-field">
+              <label for="audioEndInput">End (s)</label>
+              <input type="number" id="audioEndInput" min="0.5" step="0.5" value="15" />
+            </div>
+          </div>
+
+          <div class="trim-summary" id="trimSummaryLabel">Selected: 0.0s – 15.0s (15.0s)</div>
+        </div>
+
+        <audio id="bgAudio"></audio>
+      </section>
+
+      <!-- Export / MP4 Download Section -->
+      <section class="export-section">
+        <div class="section-header">
+          <label for="durationSelect">Reel Seconds</label>
+          <span id="recordStatus" class="record-status">Ready (15.0s • 1080×1920)</span>
+        </div>
+
+        <select id="durationSelect">
+          <option value="song" selected>Match Selected Song Clip</option>
+          <option value="10">10 Seconds</option>
+          <option value="15">15 Seconds</option>
+          <option value="20">20 Seconds</option>
+          <option value="30">30 Seconds</option>
+        </select>
+
+        <div class="action-buttons">
+          <button type="button" id="replayBtn" class="secondary-btn">Replay</button>
+          <button type="button" id="recordBtn" class="primary-btn">Download Reel (MP4)</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Clean 9:16 Live Preview + Browser-Only Play/Pause Bar -->
+    <main class="preview-area">
+      <div class="preview-stage">
+        <div class="reel-frame theme-pastel" id="reelFrame">
+          <img id="customBgImg" class="custom-bg hidden" alt="" />
+          <video id="customBgVideo" class="custom-bg hidden" autoplay loop muted playsinline></video>
+          <canvas id="bgCanvas" class="bg-canvas"></canvas>
+          <div class="vignette"></div>
+
+          <div class="reel-content">
+            <div id="quoteDisplay" class="quote-display"></div>
+            <div id="authorDisplay" class="author-display"></div>
+          </div>
+        </div>
+
+        <!-- Browser-only preview transport control (never rendered into exported video) -->
+        <div class="browser-preview-bar" data-export-exclude="true">
+          <button type="button" id="previewPlayPauseBtn" class="preview-transport-btn">
+            ⏸ Pause Preview
+          </button>
+          <span id="previewStateText" class="preview-state-text">Playing Preview</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
